@@ -80,7 +80,7 @@ const AboutHero = () => {
     });
 
     return (
-        <section className="relative isolate overflow-hidden rounded-b-[50px] px-4 pb-14 pt-12 sm:px-6 sm:pb-16 sm:pt-16">
+        <section className="relative isolate overflow-hidden rounded-b-[50px] px-4 pb-14 pt-9 sm:px-6 sm:pb-16 lg:pt-12">
             <style>{`
                 @keyframes about-orb-a {
                     0%, 100% { transform: translate(0, 0); }

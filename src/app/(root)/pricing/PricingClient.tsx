@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -264,7 +263,7 @@ export default function PricingClient() {
             {/* ================= HERO SECTION ================= */}
             <section
                 ref={heroRef}
-                className="relative isolate overflow-hidden rounded-b-[50px] bg-background px-4 py-16 sm:px-6 sm:py-20 lg:py-24"
+                className="relative isolate overflow-hidden rounded-b-[50px] bg-background px-4 pb-16 pt-9 sm:px-6 sm:pb-20 lg:pb-24 lg:pt-12"
             >
                 {/* Background Gradient */}
                 <div
