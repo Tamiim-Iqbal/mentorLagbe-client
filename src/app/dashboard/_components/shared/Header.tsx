@@ -47,7 +47,7 @@ const Header = ({
         ] || "Dashboard";
 
     return (
-        <header className="sticky top-0 z-30 px-4 pt-4 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 -mb-3 bg-background px-4 pb-3 pt-4 sm:px-6 lg:px-8">
             <div className="flex h-[76px] items-center justify-between rounded-2xl border border-border bg-surface/90 px-4 shadow-sm shadow-black/[0.02] backdrop-blur-xl sm:px-5">
 
                 {/* Left */}
