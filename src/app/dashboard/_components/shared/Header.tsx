@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -99,12 +98,12 @@ const Header = ({
                                 <Image
                                     src={user.image}
                                     alt={name || "Profile"}
-                                    className="h-10 w-10 rounded-xl border border-border object-cover"
+                                    className="h-10 w-10 rounded-full border border-border object-cover"
                                     height={40}
                                     width={40}
                                 />
                             ) : initials ? (
-                                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-xs font-bold text-brand">
+                                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand">
                                     {initials}
                                 </div>
                             ) : null}

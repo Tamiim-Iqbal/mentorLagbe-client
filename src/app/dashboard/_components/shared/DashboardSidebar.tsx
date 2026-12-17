@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -125,10 +124,10 @@ const DashboardSidebar = ({
                                         alt={name || "Profile"}
                                         width={44}
                                         height={44}
-                                        className="h-11 w-11 rounded-2xl border border-border object-cover"
+                                        className="h-11 w-11 rounded-full border border-border object-cover"
                                     />
                                 ) : initials ? (
-                                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand/10 text-xs font-bold text-brand">
+                                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand/10 text-xs font-bold text-brand">
                                         {initials}
                                     </div>
                                 ) : null}

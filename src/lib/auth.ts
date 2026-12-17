@@ -3,10 +3,29 @@ import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { jwt } from "better-auth/plugins";
 
-const client = new MongoClient(process.env.MONGODB_URI as string);
+// Reuse one Mongo client across serverless invocations (Vercel)
+const globalForMongo = globalThis as unknown as { _mongoClient?: MongoClient };
+
+const client =
+  globalForMongo._mongoClient ??
+  new MongoClient(process.env.MONGODB_URI as string, {
+    serverSelectionTimeoutMS: 8000,
+    maxPoolSize: 10,
+  });
+
+globalForMongo._mongoClient = client;
+
 const db = client.db("mentorlagbe");
 
+const trustedOrigins = [
+  process.env.BETTER_AUTH_URL,
+  "https://web-mentor-lagbe.vercel.app",
+  "http://localhost:3000",
+].filter(Boolean) as string[];
+
 export const auth = betterAuth({
+  baseURL: process.env.BETTER_AUTH_URL,
+  trustedOrigins,
   database: mongodbAdapter(db, {
     client,
   }),

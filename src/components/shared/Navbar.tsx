@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -258,7 +257,7 @@ function NavbarContent() {
                                                 alt={user.name || "User Avatar"}
                                                 width={36}
                                                 height={36}
-                                                unoptimized
+                                                referrerPolicy="no-referrer"
                                                 className="h-full w-full object-cover"
                                             />
                                         ) : (
