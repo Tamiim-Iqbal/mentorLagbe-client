@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -97,7 +96,10 @@ const DashboardLayoutClient = ({ children }: DashboardLayoutProps) => {
                 />
 
                 <main className="px-4 pb-8 pt-6 sm:px-6 lg:px-8 lg:pt-8">
-                    <div className="mx-auto w-full max-w-[1600px]">
+                    <div
+                        key={pathname}
+                        className="dash-page mx-auto w-full max-w-[1600px]"
+                    >
                         {children}
                     </div>
                 </main>

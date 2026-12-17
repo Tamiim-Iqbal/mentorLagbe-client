@@ -1,4 +1,3 @@
-
 "use client";
 
 import { LoaderCircle, Trash2, X } from "lucide-react";
@@ -21,8 +20,8 @@ const DeleteDialog = ({
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4 backdrop-blur-sm">
-            <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-5 shadow-xl">
+        <div className="dash-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4 backdrop-blur-sm">
+            <div className="dash-modal w-full max-w-md rounded-2xl border border-border bg-surface p-5 shadow-xl">
                 {/* Close Button */}
                 <div className="flex justify-end">
                     <button

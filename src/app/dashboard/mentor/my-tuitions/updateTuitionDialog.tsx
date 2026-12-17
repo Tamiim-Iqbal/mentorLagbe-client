@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -351,14 +350,14 @@ const UpdateTuitionDialog = ({
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm"
+            className="dash-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm"
             onClick={(e) => {
                 if (e.target === e.currentTarget && !isSaving) {
                     onClose();
                 }
             }}
         >
-            <div className="relative flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-2xl">
+            <div className="dash-modal relative flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-2xl">
 
                 {/* Dialog Header */}
                 <div className="flex shrink-0 items-center justify-between border-b border-border px-4 py-2.5 sm:px-5">

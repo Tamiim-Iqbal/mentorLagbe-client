@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -252,13 +251,14 @@ const AdminDashboard = () => {
 
             {/* Statistics */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                {stats.map((stat) => {
+                {stats.map((stat, index) => {
                     const Icon = stat.icon;
 
                     return (
                         <div
                             key={stat.title}
-                            className="rounded-xl border border-border bg-surface p-4 transition hover:border-brand/30"
+                            style={{ "--i": index } as React.CSSProperties}
+                            className="dash-stagger rounded-xl border border-border bg-surface p-4 transition duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-md"
                         >
                             <div className="flex items-start justify-between gap-3">
                                 <div className="min-w-0">

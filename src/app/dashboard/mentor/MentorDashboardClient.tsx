@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -166,13 +165,14 @@ const MentorDashboardClient = () => {
             {/* Statistics */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
-                {stats.map((stat) => {
+                {stats.map((stat, index) => {
                     const Icon = stat.icon;
 
                     return (
                         <div
                             key={stat.title}
-                            className="rounded-xl border border-border bg-surface p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
+                            style={{ "--i": index } as React.CSSProperties}
+                            className="dash-stagger rounded-xl border border-border bg-surface p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
                         >
                             <div className="flex items-start justify-between">
                                 <div>

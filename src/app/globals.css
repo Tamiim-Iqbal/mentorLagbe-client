@@ -1,4 +1,3 @@
-
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -250,4 +249,52 @@ select,
     box-shadow;
   transition-duration: 200ms;
   transition-timing-function: ease;
+}
+
+/* ----------------------------------------
+   Dashboard Animations (light & subtle)
+---------------------------------------- */
+
+@keyframes dash-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dash-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes dash-pop {
+  from { opacity: 0; transform: translateY(6px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Whole page content on route change */
+.dash-page {
+  animation: dash-fade-up 0.3s ease-out both;
+}
+
+/* Cards: use style={{ "--i": index }} for a small stagger */
+.dash-stagger {
+  animation: dash-fade-up 0.35s ease-out both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Dialogs */
+.dash-overlay {
+  animation: dash-fade 0.2s ease-out both;
+}
+
+.dash-modal {
+  animation: dash-pop 0.22s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-page,
+  .dash-stagger,
+  .dash-overlay,
+  .dash-modal {
+    animation: none;
+  }
 }
