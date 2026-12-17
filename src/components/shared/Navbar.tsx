@@ -222,13 +222,9 @@ function NavbarContent() {
                             onClick={toggleTheme}
                             aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
                             title={`Switch to ${isDark ? "light" : "dark"} mode`}
-                            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-border bg-surface text-muted shadow-sm transition-all duration-200 hover:bg-accent hover:text-foreground"
+                            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl text-muted transition-all hover:bg-brand-tint hover:text-brand"
                         >
-                            {isDark ? (
-                                <Sun className="h-4 w-4 transition-transform duration-300 hover:rotate-45" />
-                            ) : (
-                                <Moon className="h-4 w-4 transition-transform duration-300 hover:-rotate-12" />
-                            )}
+                            {isDark ? <Sun size={19} /> : <Moon size={19} />}
                         </button>
 
                         {/* Authentication Loading */}
@@ -240,7 +236,7 @@ function NavbarContent() {
                         ) : isAuthenticated && user ? (
 
                             /* Profile Dropdown */
-                            <div ref={profileRef} className="relative">
+                            <div ref={profileRef} className="relative hidden md:block">
 
                                 {/* Profile Button */}
                                 <button
@@ -424,6 +420,79 @@ function NavbarContent() {
                                 );
                             })}
                         </nav>
+
+                        {/* Mobile Account Section (profile card + actions) - Only for Logged-in Users */}
+                        {mounted && !isPending && isAuthenticated && user && (
+                            <div className="space-y-3 border-t border-border pt-4">
+                            <div className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-3">
+                                <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand text-sm font-semibold text-brand-foreground">
+                                    {user.image ? (
+                                        <Image
+                                            src={user.image}
+                                            alt={user.name || "User Avatar"}
+                                            width={44}
+                                            height={44}
+                                            referrerPolicy="no-referrer"
+                                            className="h-full w-full object-cover"
+                                        />
+                                    ) : (
+                                        userInitials
+                                    )}
+                                </div>
+
+                                <div className="min-w-0 flex-1">
+                                    <p className="flex items-center truncate text-sm font-semibold text-foreground">
+                                        <span className="truncate">{user.name}</span>
+                                        {user.isPro === true && (
+                                            <span className="ml-1.5 inline-flex shrink-0 items-center rounded-md bg-orange-500/10 px-1.5 py-0.5 text-[9px] font-extrabold text-orange-500">
+                                                PRO
+                                            </span>
+                                        )}
+                                    </p>
+
+                                    <p className="truncate text-xs text-muted">
+                                        {user.email}
+                                    </p>
+
+                                    <span className="mt-1 inline-flex items-center rounded-full border border-brand/20 bg-brand/10 px-2 py-0.5 text-[10px] font-medium capitalize text-brand">
+                                        {user.userRole || "Student"}
+                                    </span>
+                                </div>
+                            </div>
+
+                                <div className="grid grid-cols-2 gap-2">
+                                    <Link
+                                        href={`/dashboard/${user.userRole}`}
+                                        prefetch={false}
+                                        onClick={closeMenus}
+                                        className="flex items-center justify-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
+                                    >
+                                        <LayoutDashboard className="h-4 w-4 text-brand" />
+                                        Dashboard
+                                    </Link>
+
+                                    <Link
+                                        href="/dashboard/update-profile"
+                                        prefetch={false}
+                                        onClick={closeMenus}
+                                        className="flex items-center justify-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
+                                    >
+                                        <UserRound className="h-4 w-4 text-muted" />
+                                        Profile
+                                    </Link>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    onClick={handleSignOut}
+                                    disabled={isSigningOut}
+                                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-red-500/20 px-3 py-2.5 text-sm font-semibold text-red-500 transition-colors hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-50"
+                                >
+                                    <LogOut className="h-4 w-4" />
+                                    {isSigningOut ? "Signing out..." : "Sign Out"}
+                                </button>
+                            </div>
+                        )}
 
                         {/* Mobile Authentication - Only for Guests */}
                         {mounted && !isPending && (!isAuthenticated || !user) && (

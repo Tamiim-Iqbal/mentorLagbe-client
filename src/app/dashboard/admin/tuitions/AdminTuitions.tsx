@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -565,9 +564,9 @@ const AdminTuitions = () => {
                 </div>
             ) : (
                 /* Tuition Table */
-                <div className="overflow-hidden rounded-xl border border-border bg-surface">
+                <div className="rt-wrap overflow-hidden rounded-xl border border-border bg-surface">
                     <div className="overflow-x-auto">
-                        <table className="w-full min-w-275 table-fixed text-left">
+                        <table className="rt w-full min-w-275 table-fixed text-left">
                             {/* Table Header */}
                             <thead>
                                 <tr className="border-b border-border bg-background/60">
@@ -624,7 +623,7 @@ const AdminTuitions = () => {
                                             className="transition hover:bg-background/40"
                                         >
                                             {/* Tuition */}
-                                            <td className="px-4 py-4">
+                                            <td data-label="Tuition" data-primary="" className="px-4 py-4">
                                                 <div className="min-w-0 space-y-1">
                                                     <p
                                                         className="line-clamp-2 text-sm font-semibold leading-5 text-foreground"
@@ -642,7 +641,7 @@ const AdminTuitions = () => {
                                             </td>
 
                                             {/* Tutor */}
-                                            <td className="px-3 py-4">
+                                            <td data-label="Tutor" className="px-3 py-4">
                                                 <div className="min-w-0 space-y-1">
                                                     <p
                                                         className="truncate text-sm font-semibold text-foreground"
@@ -661,7 +660,7 @@ const AdminTuitions = () => {
                                             </td>
 
                                             {/* Subject & Level */}
-                                            <td className="px-3 py-4">
+                                            <td data-label="Subject & Level" className="px-3 py-4">
                                                 <div className="min-w-0 space-y-1.5">
                                                     <span className="inline-flex max-w-full truncate rounded-md bg-brand/10 px-2 py-0.5 text-xs font-medium text-brand">
                                                         {tuition.subject || "N/A"}
@@ -674,7 +673,7 @@ const AdminTuitions = () => {
                                             </td>
 
                                             {/* Monthly Fee */}
-                                            <td className="px-2 py-4">
+                                            <td data-label="Monthly Fee" className="px-2 py-4">
                                                 <p className="text-sm font-semibold text-foreground">
                                                     ৳
                                                     {Number(
@@ -688,7 +687,7 @@ const AdminTuitions = () => {
                                             </td>
 
                                             {/* Approval Status */}
-                                            <td className="px-2 py-4">
+                                            <td data-label="Approval" className="px-2 py-4">
                                                 <span
                                                     className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-1 text-xs font-semibold ${getApprovalStatusStyle(
                                                         approvalStatus
@@ -706,7 +705,7 @@ const AdminTuitions = () => {
                                             </td>
 
                                             {/* Active Status */}
-                                            <td className="px-2 py-4">
+                                            <td data-label="Active Status" className="px-2 py-4">
                                                 <span
                                                     className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full py-1.5 pl-2 pr-2 text-xs font-semibold ${tuition.isActive
                                                         ? "bg-brand/10 text-brand"
@@ -725,14 +724,14 @@ const AdminTuitions = () => {
                                             </td>
 
                                             {/* Created Date */}
-                                            <td className="px-2 py-4">
+                                            <td data-label="Created" className="px-2 py-4">
                                                 <p className="text-xs text-muted">
                                                     {formatDate(tuition.createdAt)}
                                                 </p>
                                             </td>
 
                                             {/* Actions */}
-                                            <td className="py-4 pl-2 pr-5">
+                                            <td data-label="Actions" data-actions="" className="py-4 pl-2 pr-5">
                                                 <div className="flex flex-col items-center gap-2">
                                                     {approvalStatus === "pending" ? (
                                                         <>

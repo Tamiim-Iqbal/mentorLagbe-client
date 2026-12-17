@@ -163,7 +163,7 @@ const MentorDashboardClient = () => {
             </div>
 
             {/* Statistics */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
 
                 {stats.map((stat, index) => {
                     const Icon = stat.icon;
@@ -172,15 +172,15 @@ const MentorDashboardClient = () => {
                         <div
                             key={stat.title}
                             style={{ "--i": index } as React.CSSProperties}
-                            className="dash-stagger rounded-xl border border-border bg-surface p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
+                            className="dash-stagger rounded-xl border border-border bg-surface p-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-5"
                         >
                             <div className="flex items-start justify-between">
                                 <div>
-                                    <p className="text-sm font-medium text-muted">
+                                    <p className="text-xs font-medium text-muted sm:text-sm">
                                         {stat.title}
                                     </p>
 
-                                    <h2 className="mt-3 text-3xl font-bold tabular-nums text-foreground">
+                                    <h2 className="mt-2 text-2xl font-bold tabular-nums text-foreground sm:mt-3 sm:text-3xl">
                                         {isLoading ? (
                                             <span className="inline-block h-9 w-10 animate-pulse rounded-md bg-background" />
                                         ) : hasError ? (
@@ -192,7 +192,7 @@ const MentorDashboardClient = () => {
                                 </div>
 
                                 <div
-                                    className={`flex h-11 w-11 items-center justify-center rounded-xl ${stat.iconStyle}`}
+                                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11 ${stat.iconStyle}`}
                                 >
                                     <Icon size={21} />
                                 </div>

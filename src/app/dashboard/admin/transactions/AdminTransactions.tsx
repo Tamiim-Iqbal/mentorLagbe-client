@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -196,7 +195,7 @@ const AdminTransactions = () => {
 
                 {/* Table */}
                 <div className="overflow-x-auto">
-                    <table className="w-full min-w-[1050px] text-left">
+                    <table className="rt w-full min-w-[1050px] text-left">
                         <thead>
                             <tr className="border-b border-border bg-background/50">
                                 <th className="px-4 py-3 text-xs font-semibold text-muted">
@@ -298,7 +297,7 @@ const AdminTransactions = () => {
                                         className="border-b border-border last:border-0 transition hover:bg-background/50"
                                     >
                                         {/* User */}
-                                        <td className="px-4 py-4">
+                                        <td data-label="User" data-primary="" className="px-4 py-4">
                                             <p className="text-sm font-semibold text-foreground">
                                                 {transaction.userName}
                                             </p>
@@ -309,21 +308,21 @@ const AdminTransactions = () => {
                                         </td>
 
                                         {/* Role */}
-                                        <td className="px-4 py-4">
+                                        <td data-label="Role" className="px-4 py-4">
                                             <RoleBadge
                                                 role={transaction.role}
                                             />
                                         </td>
 
                                         {/* Plan */}
-                                        <td className="px-4 py-4">
+                                        <td data-label="Plan Purchased" className="px-4 py-4">
                                             <PlanBadge
                                                 role={transaction.role}
                                             />
                                         </td>
 
                                         {/* Amount */}
-                                        <td className="px-4 py-4">
+                                        <td data-label="Amount" className="px-4 py-4">
                                             <span className="text-sm font-bold text-foreground">
                                                 {formatAmount(
                                                     transaction.amount,
@@ -333,7 +332,7 @@ const AdminTransactions = () => {
                                         </td>
 
                                         {/* Transaction ID */}
-                                        <td className="px-4 py-4">
+                                        <td data-label="Transaction ID" className="px-4 py-4">
                                             <p
                                                 title={transaction.sessionId}
                                                 className="max-w-[180px] truncate font-mono text-xs text-muted"
@@ -343,7 +342,7 @@ const AdminTransactions = () => {
                                         </td>
 
                                         {/* Status */}
-                                        <td className="px-4 py-4">
+                                        <td data-label="Status" className="px-4 py-4">
                                             <span
                                                 className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${
                                                     transaction.paymentStatus === "paid"
@@ -356,7 +355,7 @@ const AdminTransactions = () => {
                                         </td>
 
                                         {/* Paid Date */}
-                                        <td className="px-4 py-4">
+                                        <td data-label="Paid Date" className="px-4 py-4">
                                             <p className="whitespace-nowrap text-xs text-muted">
                                                 {formatDate(
                                                     transaction.createdAt

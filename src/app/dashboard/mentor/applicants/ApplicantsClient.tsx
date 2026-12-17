@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -255,9 +254,9 @@ const ApplicantsClient = () => {
                 </div>
             ) : (
                 /* Applicants Table */
-                <div className="overflow-hidden rounded-xl border border-border bg-surface">
+                <div className="rt-wrap overflow-hidden rounded-xl border border-border bg-surface">
                     <div className="overflow-x-auto">
-                        <table className="w-full min-w-275 table-fixed text-left">
+                        <table className="rt w-full min-w-275 table-fixed text-left">
                             {/* Table Header */}
                             <thead>
                                 <tr className="border-b border-border bg-background/60">
@@ -307,7 +306,7 @@ const ApplicantsClient = () => {
                                             className="transition hover:bg-background/40"
                                         >
                                             {/* Student */}
-                                            <td className="px-4 py-4">
+                                            <td data-label="Student" data-primary="" className="px-4 py-4">
                                                 <div className="flex min-w-0 items-center gap-2.5">
                                                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">
                                                         {getInitials(
@@ -337,7 +336,7 @@ const ApplicantsClient = () => {
                                             </td>
 
                                             {/* Contact Info */}
-                                            <td className="px-3 py-4">
+                                            <td data-label="Contact Info" className="px-3 py-4">
                                                 <div className="space-y-2">
                                                     <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted">
                                                         <Mail
@@ -367,7 +366,7 @@ const ApplicantsClient = () => {
                                             </td>
 
                                             {/* Tuition Course */}
-                                            <td className="px-3 py-4">
+                                            <td data-label="Tuition Course" className="px-3 py-4">
                                                 <div className="min-w-0 space-y-1.5">
                                                     <p
                                                         className="line-clamp-2 text-sm font-semibold leading-5 text-foreground wrap-anywhere"
@@ -383,7 +382,7 @@ const ApplicantsClient = () => {
                                             </td>
 
                                             {/* Schedule & Note */}
-                                            <td className="px-3 py-4">
+                                            <td data-label="Schedule & Note" className="px-3 py-4">
                                                 <div className="space-y-2">
                                                     <div className="flex items-start gap-1.5 text-xs text-foreground">
                                                         <Clock
@@ -411,7 +410,7 @@ const ApplicantsClient = () => {
                                             </td>
 
                                             {/* Status */}
-                                            <td className="px-3 py-4">
+                                            <td data-label="Status" className="px-3 py-4">
                                                 <span
                                                     className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${
                                                         applicant.status === "accepted"
@@ -449,7 +448,7 @@ const ApplicantsClient = () => {
                                             </td>
 
                                             {/* Actions */}
-                                            <td className="px-3 py-4">
+                                            <td data-label="Actions" data-actions="" className="px-3 py-4">
                                                 <div className="flex flex-col items-center gap-2">
                                                     {applicant.status === "pending" ? (
                                                         <>

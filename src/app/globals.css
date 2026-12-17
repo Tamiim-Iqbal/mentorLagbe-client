@@ -298,3 +298,96 @@ select,
     animation: none;
   }
 }
+
+/* ----------------------------------------
+   Dashboard tables -> cards on mobile
+   (table gets class "rt", cells get data-label)
+---------------------------------------- */
+
+@media (max-width: 767px) {
+  /* Flat wrapper: cards sit directly on the page */
+  .rt-wrap {
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .rt-wrap > div {
+    overflow: visible;
+  }
+
+  table.rt {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .rt thead {
+    display: none;
+  }
+
+  .rt tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .rt-wrap .rt tbody {
+    padding: 0;
+  }
+
+  .rt tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  }
+
+  .rt tbody td[data-label] {
+    display: block;
+    min-width: 0;
+    width: auto;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .rt tbody td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Main cell (first column) and actions use the full card width, no label */
+  .rt tbody td[data-primary],
+  .rt tbody td[data-actions] {
+    grid-column: 1 / -1;
+  }
+
+  .rt tbody td[data-primary]::before,
+  .rt tbody td[data-actions]::before {
+    display: none;
+  }
+
+  .rt tbody td[data-actions] {
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Loading / error / empty rows */
+  .rt tbody td[colspan] {
+    grid-column: 1 / -1;
+  }
+}

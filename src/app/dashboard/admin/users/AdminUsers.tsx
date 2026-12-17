@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -259,7 +258,7 @@ const AdminUsers = () => {
 
                 {/* Table Content */}
                 <div className="overflow-x-auto">
-                    <table className="w-full min-w-[800px] text-left">
+                    <table className="rt w-full min-w-[800px] text-left">
                         <thead>
                             <tr className="border-b border-border bg-background/50">
                                 <th className="px-4 py-3 text-xs font-semibold text-muted">
@@ -356,7 +355,7 @@ const AdminUsers = () => {
                                             className="border-b border-border last:border-0 transition hover:bg-background/40"
                                         >
                                             {/* User */}
-                                            <td className="px-4 py-3">
+                                            <td data-label="User" data-primary="" className="px-4 py-3">
                                                 <div className="flex items-center gap-3">
                                                     {user.image ? (
                                                         <Image
@@ -395,7 +394,7 @@ const AdminUsers = () => {
                                             </td>
 
                                             {/* Role */}
-                                            <td className="px-4 py-3">
+                                            <td data-label="Role" className="px-4 py-3">
                                                 <span
                                                     className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium capitalize ${getRoleStyle(role)}`}
                                                 >
@@ -404,7 +403,7 @@ const AdminUsers = () => {
                                             </td>
 
                                             {/* Status */}
-                                            <td className="px-4 py-3">
+                                            <td data-label="Status" className="px-4 py-3">
                                                 <span
                                                     className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${
                                                         user.isPro
@@ -417,12 +416,12 @@ const AdminUsers = () => {
                                             </td>
 
                                             {/* Joined Date */}
-                                            <td className="px-4 py-3 text-xs text-muted">
+                                            <td data-label="Joined Date" className="px-4 py-3 text-xs text-muted">
                                                 {formatDate(user.createdAt)}
                                             </td>
 
                                             {/* Change Role */}
-                                            <td className="px-4 py-3 text-right">
+                                            <td data-label="Change Role" data-actions="" className="px-4 py-3 text-right">
                                                 <div className="flex items-center justify-end">
                                                     <div className="relative">
                                                         <select

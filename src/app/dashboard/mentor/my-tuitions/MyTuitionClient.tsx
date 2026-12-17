@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -402,9 +401,9 @@ const MyTuitionClient = () => {
                 </div>
             ) : (
                 /* Tuition Table */
-                <div className="overflow-hidden rounded-xl border border-border bg-surface">
+                <div className="rt-wrap overflow-hidden rounded-xl border border-border bg-surface">
                     <div className="overflow-x-auto">
-                        <table className="w-full min-w-225 table-fixed text-left">
+                        <table className="rt w-full min-w-225 table-fixed text-left">
                             {/* Table Header */}
                             <thead>
                                 <tr className="border-b border-border bg-background/60">
@@ -458,7 +457,7 @@ const MyTuitionClient = () => {
                                             className="transition hover:bg-background/40"
                                         >
                                             {/* Tuition */}
-                                            <td className="px-4 py-4">
+                                            <td data-label="Tuition" data-primary="" className="px-4 py-4">
                                                 <div className="flex items-center gap-3">
                                                     {/* Banner Image */}
                                                     <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-background">
@@ -513,7 +512,7 @@ const MyTuitionClient = () => {
                                             </td>
 
                                             {/* Subject & Level */}
-                                            <td className="px-3 py-4">
+                                            <td data-label="Subject & Level" className="px-3 py-4">
                                                 <div className="min-w-0 space-y-1.5">
                                                     <span className="inline-flex max-w-full truncate rounded-md bg-brand/10 px-2 py-0.5 text-xs font-medium text-brand">
                                                         {tuition.subject}
@@ -526,7 +525,7 @@ const MyTuitionClient = () => {
                                             </td>
 
                                             {/* Monthly Fee */}
-                                            <td className="px-2 py-4">
+                                            <td data-label="Monthly Fee" className="px-2 py-4">
                                                 <p className="text-sm font-semibold text-foreground">
                                                     ৳
                                                     {tuition.monthlyFee?.toLocaleString(
@@ -540,7 +539,7 @@ const MyTuitionClient = () => {
                                             </td>
 
                                             {/* Approval Status */}
-                                            <td className="px-2 py-4">
+                                            <td data-label="Approval Status" className="px-2 py-4">
                                                 <span
                                                     className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-1 text-xs font-semibold ${getApprovalStatusStyle(
                                                         approvalStatus
@@ -558,7 +557,7 @@ const MyTuitionClient = () => {
                                             </td>
 
                                             {/* Active Status */}
-                                            <td className="py-4 pl-2 pr-3">
+                                            <td data-label="Active Status" className="py-4 pl-2 pr-3">
                                                 <button
                                                     type="button"
                                                     onClick={() =>
@@ -604,7 +603,7 @@ const MyTuitionClient = () => {
                                             </td>
 
                                             {/* Actions */}
-                                            <td className="px-2 py-4">
+                                            <td data-label="Actions" data-actions="" className="px-2 py-4">
                                                 <div className="flex items-center justify-center gap-1">
                                                     {/* View Tuition */}
                                                     <button

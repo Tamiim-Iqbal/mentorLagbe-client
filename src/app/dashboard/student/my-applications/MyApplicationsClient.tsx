@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -241,7 +240,7 @@ const MyApplicationsClient = () => {
                     )}
 
                     <div className="overflow-x-auto">
-                        <table className="w-full min-w-250 table-fixed text-left">
+                        <table className="rt w-full min-w-250 table-fixed text-left">
                             {/* Table Header */}
                             <thead>
                                 <tr className="border-b border-border bg-background/60">
@@ -313,7 +312,7 @@ const MyApplicationsClient = () => {
                                             className="transition hover:bg-background/40"
                                         >
                                             {/* Tuition Title */}
-                                            <td className="px-7 py-4">
+                                            <td data-label="Tuition Title" data-primary="" className="px-7 py-4">
                                                 <Link
                                                     href={`/tuitions/${application.tuitionId || ""}`}
                                                     className="block max-w-full cursor-pointer text-sm font-semibold text-foreground transition-colors duration-200 hover:text-brand"
@@ -325,21 +324,21 @@ const MyApplicationsClient = () => {
                                             </td>
 
                                             {/* Subject */}
-                                            <td className="pr-3 py-4">
+                                            <td data-label="Subject" className="pr-3 py-4">
                                                 <span className="inline-flex max-w-full truncate rounded-md bg-brand/10 px-2 py-0.5 text-xs font-medium text-brand">
                                                     {application.subject}
                                                 </span>
                                             </td>
 
                                             {/* Tutor */}
-                                            <td className="px-6 py-4">
+                                            <td data-label="Tutor" className="px-6 py-4">
                                                 <p className="text-sm font-medium text-foreground">
                                                     {application.tutorName || "—"}
                                                 </p>
                                             </td>
 
                                             {/* Monthly Fee */}
-                                            <td className="px-3 py-4">
+                                            <td data-label="Monthly Fee" className="px-3 py-4">
                                                 <p className="text-sm font-semibold text-foreground">
                                                     ৳
                                                     {application.monthlyFee?.toLocaleString(
@@ -353,7 +352,7 @@ const MyApplicationsClient = () => {
                                             </td>
 
                                             {/* Applied Date */}
-                                            <td className="px-3 py-4">
+                                            <td data-label="Applied Date" className="px-3 py-4">
                                                 <div className="flex items-center gap-1.5 whitespace-nowrap text-sm text-muted">
                                                     <CalendarDays
                                                         size={13}
@@ -367,7 +366,7 @@ const MyApplicationsClient = () => {
                                             </td>
 
                                             {/* Status */}
-                                            <td className="px-3 py-4">
+                                            <td data-label="Status" className="px-3 py-4">
                                                 <span
                                                     className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-1 text-xs font-semibold ${status.className}`}
                                                 >
@@ -381,7 +380,7 @@ const MyApplicationsClient = () => {
                                             </td>
 
                                             {/* Actions */}
-                                            <td className="px-3 py-4">
+                                            <td data-label="Actions" data-actions="" className="px-3 py-4">
                                                 <div className="flex items-center justify-center">
                                                     {application.status === "pending" ? (
                                                         <button
